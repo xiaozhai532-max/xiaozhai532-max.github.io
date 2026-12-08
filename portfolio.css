@@ -244,7 +244,8 @@ html[data-view="portfolio"] #island-home { display: none; }
 }
 .room-hero h1 svg { width: clamp(22px, 4vw, 58px); height: clamp(22px, 4vw, 58px); color: #66774b; flex: none; }
 .room-hero .hero-intro { color: #334a3b; font-size: clamp(1rem, 1.38vw, 1.2rem); max-width: 42ch; }
-.room-hero .hero-video-link { margin-top: .35rem; min-height: 44px; }
+.hero-media-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .35rem; }
+.room-hero .hero-video-link { min-height: 44px; }
 .room-hem { position: absolute; bottom: -1px; width: 100%; height: 44px; color: var(--room-tone); }
 .room-hero .crumb { color: var(--muted-text); margin-bottom: .7rem; font-size: .84rem; font-weight: 650; }
 .project-topic { font-weight: 690; margin-bottom: .4rem !important; }
@@ -306,6 +307,7 @@ html[data-view="portfolio"] #island-home { display: none; }
 .interest-entry .text-link { margin-top: .65rem; }
 
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.short-drama-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 30rem; }
 .media-card {
   appearance: none; min-width: 0;
   background: var(--paper-light); color: var(--forest);
@@ -327,7 +329,8 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 .media-visual.has-image { border: 0; }
 .media-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .media-visual[data-fit="portrait"] { aspect-ratio: 1; }
-.media-visual[data-fit="portrait"] img, .media-visual[data-fit="full"] img { object-fit: contain; }
+.media-visual[data-fit="vertical"] { aspect-ratio: 9 / 16; }
+.media-visual[data-fit="portrait"] img, .media-visual[data-fit="full"] img, .media-visual[data-fit="vertical"] img { object-fit: contain; }
 .gallery-link { margin-top: .65rem; }
 .media-caption { padding: .53rem .39rem .38rem; }
 .media-caption strong { display: block; font-size: .9rem; overflow-wrap: anywhere; }

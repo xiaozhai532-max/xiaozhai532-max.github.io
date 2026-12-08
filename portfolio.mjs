@@ -1,5 +1,5 @@
-import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, socialLinks } from './portfolio-data.mjs?v=20261208-2';
-import { supplemental } from './supplemental-content.mjs?v=20261208-2';
+import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, shortDramaClips, socialLinks } from './portfolio-data.mjs?v=20261208-3';
+import { supplemental } from './supplemental-content.mjs?v=20261208-3';
 
 const view = document.querySelector('#portfolio-view');
 const islandHome = document.querySelector('#island-home');
@@ -65,7 +65,10 @@ function roomHero(room, project) {
         <h1 id="page-heading" tabindex="-1">${svg(room.icon)}<span>${escape(title)}</span></h1>
         ${project ? `<p class="project-topic">${escape(project.topic)}</p>` : ''}
         <p class="hero-intro">${escape(intro)}</p>
-        ${room.id === 'creative' ? `<a class="text-link hero-video-link" href="#dance">${svg('film')}观看舞社排练视频</a>` : ''}
+        ${['global', 'creative'].includes(room.id) ? `<div class="hero-media-links">
+          ${room.id === 'creative' ? `<a class="text-link hero-video-link" href="#dance">${svg('film')}观看舞社排练视频</a>` : ''}
+          <a class="text-link hero-video-link" href="#short-drama-clips">${svg('film')}观看短剧片段</a>
+        </div>` : ''}
         ${project ? `<dl class="project-hero-facts"><div><dt>时间</dt><dd>${escape(project.dates)}</dd></div><div><dt>身份</dt><dd>${escape(project.role)}</dd></div><div><dt>成果</dt><dd>${escape(project.result)}</dd></div></dl>` : ''}
       </div>
     </div>
@@ -97,7 +100,7 @@ function mediaCard(item) {
   const thumb = safeUrl(item.thumb || (item.kind === 'image' ? item.src : ''));
   const icon = mediaIcons[item.kind] || 'document';
   const body = `<div class="media-visual ${thumb ? 'has-image' : ''}"${item.fit ? ` data-fit="${escape(item.fit)}"` : ''}>${thumb
-    ? `<img src="${escape(thumb)}" alt="${escape(item.alt || item.title)}" loading="lazy" decoding="async">`
+    ? `<img src="${escape(thumb)}" alt="${escape(item.alt ?? (item.kind === 'image' ? item.title : ''))}" loading="lazy" decoding="async">`
     : svg(icon)}</div>
     <div class="media-caption"><strong>${escape(item.title)}</strong><small>${escape(mediaActions[item.kind])}</small>
       ${item.caption ? `<p>${escape(item.caption)}</p>` : ''}
@@ -186,6 +189,10 @@ function globalPage() {
       <div class="metrics" aria-label="运营成果">
         ${metrics.map(({ value, label, detail }) => `<div class="metric"><strong>${escape(value)}</strong><span>${escape(label)}</span><small>${escape(detail)}</small></div>`).join('')}
       </div>
+    </section>
+    <section class="page-section" id="short-drama-clips">
+      ${sectionHeading('AI 短剧片段')}
+      ${gallery(shortDramaClips, 'short-drama-clips')}
     </section>
     <section class="page-section">
       ${sectionHeading('四语种作品档案', '按语言查看频道运营经历和短剧营销封面。')}
@@ -281,8 +288,9 @@ function creativePage() {
         ${originalGallery}
       </div>
     </section>
-    <section class="page-section">
+    <section class="page-section" id="short-drama-clips">
       ${sectionHeading('AI 短剧视觉作品', drama.intro)}
+      ${gallery(shortDramaClips, 'short-drama-clips')}
       <ul class="field-tags drama-disciplines">${drama.discipline.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
       <div class="text-archive drama-text-list">${extra.works.map((work) => {
         const entry = drama.works.find((item) => item.title === work.title);

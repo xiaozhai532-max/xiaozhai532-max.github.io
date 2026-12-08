@@ -1,18 +1,24 @@
 /*
- * Update the copy, asset sources and ordering here. Empty sources render as
- * clearly marked placeholders. Media kinds: image, video, youtube, pdf, link.
+ * Update the copy, asset sources and ordering here. Media without a source is
+ * hidden. Media kinds: image, video, youtube, pdf, link.
  */
 const media = (title, kind, src = '', caption = '') => ({ title, kind, src, caption });
 const photo = (title, filename, caption = '', fit = '') => ({
   ...media(title, 'image', `/assets/portfolio/${filename}.webp`, caption), fit
 });
+const clip = (title, filename, caption, fit = '') => ({
+  ...media(title, 'video', `/assets/portfolio/${filename}.mp4`, caption),
+  thumb: `/assets/portfolio/${filename}.webp`, fit
+});
 
 const campusDance = photo('校园舞蹈', 'campus-dance', '', 'portrait');
-const danceRehearsal = {
-  ...media('舞社排练视频', 'video', '/assets/portfolio/dance-rehearsal.mp4', '校园舞社集体排练实录'),
-  thumb: '/assets/portfolio/dance-rehearsal.webp'
-};
+const danceRehearsal = clip('舞社排练视频', 'dance-rehearsal', '校园舞社集体排练实录');
 const koreanRuralCover = photo('韩语短剧封面', 'drama-ko-cover-3', '남편을 택한 임산부');
+
+export const shortDramaClips = [
+  clip('雪夜登场', 'drama-snowy-arrival', '竖屏 · 约 10 秒', 'vertical'),
+  clip('宴会冲突', 'drama-banquet-conflict', '竖屏 · 约 10 秒', 'vertical')
+];
 
 export const site = {
   title: 'My Little Island',
