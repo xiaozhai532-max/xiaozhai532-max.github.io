@@ -1,4 +1,5 @@
 import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, socialLinks } from './portfolio-data.mjs';
+import { supplemental } from './supplemental-content.mjs';
 
 const view = document.querySelector('#portfolio-view');
 const islandHome = document.querySelector('#island-home');
@@ -180,6 +181,7 @@ function languagePanel(language) {
 
 function globalPage() {
   const { employer, role, dates, metrics, duties, languages, visuals, research, facebook } = experience.internship;
+  const fb = supplemental.facebookWorkflow;
   const activeLanguage = languages.find((language) => language.cases.length) || languages[0];
   return `<div class="content-wrap">
     <section class="page-section">
@@ -207,7 +209,7 @@ function globalPage() {
     </section>
     <section class="page-section facebook-section">
       ${sectionHeading(facebook.title, facebook.body)}
-      ${gallery(facebook.media)}
+      <div class="text-archive"><h3>项目执行记录</h3><p>${escape(fb.intro)}</p>${fb.sections.map(([heading, body]) => `<article><h4>${escape(heading)}</h4><p>${escape(body)}</p></article>`).join('')}<h3>日常发布检查清单</h3><ul>${fb.checklist.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div>
     </section>
   </div>`;
 }
@@ -253,6 +255,8 @@ function projectPage(project) {
 
 function creativePage() {
   const { original, drama, island, learning } = creativeWorks;
+  const extra = supplemental.shortDrama;
+  const story = supplemental.weatherStory;
   return `<div class="content-wrap">
     <section class="page-section" id="original-work">
       <div class="original-feature">
@@ -260,16 +264,13 @@ function creativePage() {
           <p class="story-genre">${escape(original.genre)}</p>
           ${sectionHeading(original.title)}
         </div>
-        ${gallery(original.media, 'original-media')}
+        <div class="text-archive"><p>原创故事与歌词灵感记录</p><p>${escape(story.summary)}</p><h3>${escape(story.title)} · ${escape(story.genre)}</h3>${story.notes.map(([heading, body]) => `<article><h4>${escape(heading)}</h4><p>${escape(body)}</p></article>`).join('')}</div>
       </div>
     </section>
     <section class="page-section">
       ${sectionHeading('AI 短剧视觉作品', drama.intro)}
       <ul class="field-tags drama-disciplines">${drama.discipline.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
-      <div class="drama-grid">${drama.works.map((work) => `<article class="paper-note">
-        <h3>${escape(work.title)}</h3><p>${escape(work.roles.length ? work.roles.join('、') : '具体参与环节待补充')}</p>
-        ${gallery(work.media, 'small-gallery')}
-      </article>`).join('')}</div>
+      <div class="text-archive drama-text-list">${extra.works.map((work) => `<article><h3>${escape(work.title)}</h3><p class="project-meta">${escape(work.market)} · ${escape(work.genre)}</p><p>${escape(work.contribution)}</p><p><strong>能力关键词：</strong>${escape(work.skills)}</p></article>`).join('')}</div>
     </section>
     <section class="page-section">
       <div class="island-case paper-note">
@@ -286,12 +287,11 @@ function creativePage() {
     </section>
     <section class="page-section">
       ${sectionHeading(dance.title, dance.summary)}
-      ${gallery(dance.media)}
-      <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
+      <div class="text-archive"><article><h3>ICE EYES 舞蹈社</h3><p>${escape(supplemental.danceRecord.summary)}</p></article><p>舞蹈账号入口可在页面底部 Find Me 查看。</p></div>
     </section>
     <section class="page-section">
       ${sectionHeading(learning.title, learning.summary)}
-      ${gallery(learning.media)}
+      <div class="text-archive"><p>${escape(learning.summary)}</p><p>持续练习镜头组织、节奏控制与情绪表达，并将学习过程应用于短视频内容制作。</p></div>
     </section>
   </div>`;
 }
