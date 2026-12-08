@@ -243,6 +243,7 @@ html[data-view="portfolio"] #island-home { display: none; }
 .page-section { padding-block: clamp(2rem, 6vw, 4.55rem); border-bottom: 1px solid var(--folio-rule); }
 .page-section:first-child { padding-top: clamp(1.55rem, 4vw, 3.35rem); }
 .page-section:last-child { border-bottom: 0; }
+#campus, #dance, #original-work { scroll-margin-top: 5.5rem; }
 .section-heading { margin-bottom: clamp(1rem, 2.2vw, 1.55rem); }
 #portfolio-view .section-heading h2 {
   display: flex; align-items: center; gap: .65em;
@@ -405,11 +406,6 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 #portfolio-view .original-feature h2 { font-size: clamp(1.8rem, 3.55vw, 3.1rem); }
 .original-media { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 .drama-disciplines { margin-top: -.48rem; margin-bottom: 1rem; }
-.drama-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
-.drama-grid article { padding: .8rem; }
-.drama-grid h3 { font-size: 1.04rem; }
-.drama-grid p { font-size: .8rem; color: var(--muted-text); }
-.drama-grid .media-grid { margin-top: .5rem; }
 .island-case { display: grid; grid-template-columns: minmax(80px, .4fr) 1fr; gap: 1rem; align-items: center; }
 .island-case-illustration { width: 88%; max-height: 190px; color: #788860; }
 .island-case h2 { margin: 0 0 .4rem; font-size: clamp(1.55rem, 3vw, 2.55rem); font-style: italic; }
@@ -545,8 +541,7 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
   .project-detail { grid-template-columns: 1fr; gap: .7rem; }
   .project-outline { position: static; border-right: 0; border-bottom: 1px solid var(--folio-rule); padding-bottom: .5rem; }
   .project-outline ol { display: grid; grid-template-columns: repeat(2, 1fr); }
-  .media-grid, .drama-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-  .drama-grid .media-grid { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .folio-footer-line { align-items: start; flex-wrap: wrap; gap: .2rem; }
 }
 @media (max-height: 540px) and (min-width: 601px) {
@@ -560,3 +555,18 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 @media (prefers-reduced-motion: reduce) {
   #portfolio-view, #room-curtain, .row-arrow, .pin-point, .island-index a { animation: none !important; transition: none !important; }
 }
+
+
+/* Text-first portfolio additions */
+.text-archive { max-width: 900px; }
+.text-archive > p { margin: .45rem 0 .9rem; color: var(--muted-text); }
+.text-archive article { padding: .9rem 0; border-top: 1px solid var(--folio-rule); }
+.text-archive article h3, .text-archive article h4 { margin: 0 0 .35rem; color: var(--forest); }
+.text-archive article h3 { font-size: 1.08rem; }
+.text-archive article h4 { font-size: .98rem; }
+.text-archive article p { margin: .24rem 0; color: var(--muted-text); }
+.text-archive article .project-meta { color: #68795b; font-size: .82rem; }
+.text-archive ul { padding-left: 1.2rem; color: var(--muted-text); }
+.text-archive li { padding: .18rem 0; }
+.drama-text-list article { padding-block: 1rem; }
+.drama-text-list article h3 { font-family: var(--folio-serif); font-size: 1.25rem; }

@@ -115,11 +115,6 @@ export const experience = {
     facebook: {
       title: 'Facebook 项目',
       body: '参与项目从建立到推进的团队工作，协作完成内容规划，使用 AI 辅助制作图文与视频素材，并参与海外内容分发和引流。',
-      workflow: [
-        ['选题与脚本', '提炼短剧的高光情节，梳理每条 Reels 的剧情和对应语言文案。'],
-        ['制作与发布', '用 AI 辅助分镜和素材制作，检查人物一致性和画面，再搭配封面、文案与标签。'],
-        ['复盘与优化', '通过 Meta Business Suite 跟踪覆盖、点赞和评论，结合数据调整后续内容。']
-      ],
       media: [media('Facebook 项目图文与视觉素材', 'image'), media('Facebook 短视频与引流素材', 'video')]
     }
   }
@@ -194,19 +189,17 @@ export const projects = [
 export const creativeWorks = {
   original: {
     title: '歌曲剧本创作', genre: '原创作品',
-    work: '《天气先生》',
-    summary: '一部以天气变化串起青春情绪的歌曲剧本构思。阴天转晴写初遇，天气的变化也映照着相恋、异地与离别。',
     media: [media('歌曲剧本原稿', 'pdf'), media('创作手稿', 'image')]
   },
   drama: {
     intro: '这里收录我参与的短剧视觉与营销工作，剧本归属各原作。',
     discipline: ['封面设计', '视觉策划', 'Prompt 设计', '语言版本适配', '营销素材制作', '视频分镜'],
     works: [
-      { title: '《隐身侍卫》', summary: '西语封面。以都市保安与隐身系统突出逆袭情节。', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《再爱我一次》', summary: '日语封面。用婚礼与樱花呼应跨越前世的爱情。', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《雪落时逢你》', summary: '日语封面。用雪夜重逢与校庆回忆串起相隔五年的两次相遇。', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《通知全球，那个男人出狱了》', summary: '西语封面。用雨夜都市与人物信息面板突出主角出狱后的身份反转。', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《田园福女》', summary: '韩语封面。以乡村群像和人物反应呈现故事冲突。', roles: [], media: [koreanRuralCover] }
+      { title: '《隐身侍卫》', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《再爱我一次》', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《雪落时逢你》', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《通知全球，那个男人出狱了》', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《田园福女》', roles: [], media: [koreanRuralCover] }
     ]
   },
   learning: {

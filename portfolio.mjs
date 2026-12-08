@@ -1,4 +1,5 @@
 import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, socialLinks } from './portfolio-data.mjs';
+import { supplemental } from './supplemental-content.mjs';
 
 const view = document.querySelector('#portfolio-view');
 const islandHome = document.querySelector('#island-home');
@@ -176,6 +177,7 @@ function languagePanel(language) {
 
 function globalPage() {
   const { employer, role, dates, metrics, duties, languages, visuals, research, facebook } = experience.internship;
+  const fb = supplemental.facebookWorkflow;
   const activeLanguage = languages.find((language) => language.cases.length) || languages[0];
   return `<div class="content-wrap">
     <section class="page-section">
@@ -203,8 +205,12 @@ function globalPage() {
     </section>
     <section class="page-section facebook-section">
       ${sectionHeading(facebook.title, facebook.body)}
-      <ol class="duties-list" aria-label="Reels 工作流程">${facebook.workflow.map(([title, body]) =>
-        `<li><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>
+      <div class="text-archive">
+        <h3>项目执行记录</h3>
+        ${fb.sections.map(([heading, body]) => `<article><h4>${escape(heading)}</h4><p>${escape(body)}</p></article>`).join('')}
+        <h3>日常发布检查清单</h3>
+        <ul>${fb.checklist.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
+      </div>
       ${gallery(facebook.media)}
     </section>
   </div>`;
@@ -252,14 +258,18 @@ function projectPage(project) {
 function creativePage() {
   const { original, drama, island, learning } = creativeWorks;
   const originalGallery = gallery(original.media, 'original-media');
+  const extra = supplemental.shortDrama;
+  const story = supplemental.weatherStory;
   return `<div class="content-wrap">
     <section class="page-section" id="original-work">
       <div class="original-feature${originalGallery ? ' has-media' : ''}">
         <div>
           <p class="story-genre">${escape(original.genre)}</p>
           ${sectionHeading(original.title)}
-          <h3>${escape(original.work)}</h3>
-          <p>${escape(original.summary)}</p>
+          <div class="text-archive">
+            <h3>${escape(story.title)}</h3><p>${escape(story.summary)}</p>
+            ${story.notes.map(([heading, body]) => `<article><h4>${escape(heading)}</h4><p>${escape(body)}</p></article>`).join('')}
+          </div>
         </div>
         ${originalGallery}
       </div>
@@ -267,11 +277,17 @@ function creativePage() {
     <section class="page-section">
       ${sectionHeading('AI 短剧视觉作品', drama.intro)}
       <ul class="field-tags drama-disciplines">${drama.discipline.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
-      <div class="drama-grid">${drama.works.map((work) => `<article class="paper-note">
-        <h3>${escape(work.title)}</h3>${work.summary ? `<p>${escape(work.summary)}</p>` : ''}
-        ${work.roles.length ? `<p>${escape(work.roles.join('、'))}</p>` : ''}
-        ${gallery(work.media, 'small-gallery')}
-      </article>`).join('')}</div>
+      <div class="text-archive drama-text-list">${extra.works.map((work) => {
+        const entry = drama.works.find((item) => item.title === work.title);
+        return `<article>
+          <h3>${escape(work.title)}</h3>
+          <p class="project-meta">${escape(work.market)} · ${escape(work.genre)}</p>
+          <p>${escape(work.contribution)}</p>
+          <p>${escape(work.skills)}</p>
+          ${entry?.roles.length ? `<p>${escape(entry.roles.join('、'))}</p>` : ''}
+          ${gallery(entry?.media || [])}
+        </article>`;
+      }).join('')}</div>
     </section>
     <section class="page-section">
       <div class="island-case paper-note">
@@ -288,6 +304,7 @@ function creativePage() {
     </section>
     <section class="page-section" id="dance">
       ${sectionHeading(dance.title, dance.summary)}
+      <div class="text-archive"><article><h3>${escape(supplemental.danceRecord.title)}</h3><p>${escape(supplemental.danceRecord.summary)}</p></article></div>
       ${gallery(dance.media)}
       <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
     </section>
