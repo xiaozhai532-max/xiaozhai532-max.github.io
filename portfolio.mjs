@@ -26,8 +26,7 @@ const shapes = {
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 17 5-4 3 2 4-5 5 7"/>',
   link: '<path d="M10 13a3 3 0 0 0 4 0l3-3a3 3 0 0 0-4-4l-1 1m2 4a3 3 0 0 0-4 0l-3 3a3 3 0 0 0 4 4l1-1"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
-  close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  qr: '<path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3h-3zm3 3h3v3m-9-9h4m-4 0v4m9-4h-3v2"/>'
+  close: '<path d="m6 6 12 12M18 6 6 18"/>'
 };
 
 const svg = (name, css = '') => `<svg class="${css}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name] || shapes.leaf}</svg>`;
@@ -90,19 +89,17 @@ function masthead(active) {
 const mediaIcons = { image: 'image', video: 'film', youtube: 'film', pdf: 'document', link: 'link' };
 const mediaActions = { image: '放大查看', video: '播放视频', youtube: '播放视频', pdf: '预览 PDF', link: '在新标签打开' };
 
-function mediaCard(item, simple = false) {
+function mediaCard(item) {
   const src = safeUrl(item.src);
+  if (!src) return '';
   const thumb = safeUrl(item.thumb || (item.kind === 'image' ? item.src : ''));
-  const hasMedia = Boolean(src);
   const icon = mediaIcons[item.kind] || 'document';
-  const status = hasMedia ? mediaActions[item.kind] : '素材待补充';
   const body = `<div class="media-visual ${thumb ? 'has-image' : ''}"${item.fit ? ` data-fit="${escape(item.fit)}"` : ''}>${thumb
     ? `<img src="${escape(thumb)}" alt="${escape(item.alt || item.title)}" loading="lazy" decoding="async">`
     : svg(icon)}</div>
-    <div class="media-caption"><strong>${escape(item.title)}</strong><small>${escape(status)}</small>
-      ${item.caption && !simple ? `<p>${escape(item.caption)}</p>` : ''}
+    <div class="media-caption"><strong>${escape(item.title)}</strong><small>${escape(mediaActions[item.kind])}</small>
+      ${item.caption ? `<p>${escape(item.caption)}</p>` : ''}
     </div>`;
-  if (!hasMedia) return `<div class="media-card is-placeholder" data-kind="${escape(item.kind)}">${body}</div>`;
   if (item.kind === 'link') {
     return `<a class="media-card" href="${escape(src)}" target="_blank" rel="noopener noreferrer">${body}</a>`;
   }
@@ -111,8 +108,10 @@ function mediaCard(item, simple = false) {
   return `<button class="media-card" type="button" data-media="${id}">${body}</button>`;
 }
 
-const gallery = (items, classes = '') =>
-  items.length ? `<div class="media-grid ${classes}">${items.map((item) => mediaCard(item)).join('')}</div>` : '';
+function gallery(items, classes = '') {
+  const cards = items.map(mediaCard).join('');
+  return cards ? `<div class="media-grid ${classes}">${cards}</div>` : '';
+}
 
 function interestBlock(item, limit = item.media.length) {
   const isDance = item === dance || item.icon === 'dance';
@@ -143,7 +142,7 @@ function aboutPage() {
         <dl class="profile-facts">${facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
       </aside>
     </section>
-    <section class="page-section">
+    <section class="page-section" id="campus">
       ${sectionHeading('校园经历')}
       <div class="campus-grid">
         ${experience.campus.map((item) => `<article class="paper-note">
@@ -163,11 +162,8 @@ function aboutPage() {
 function languagePanel(language) {
   const { caseFields } = experience.internship;
   if (!language.cases.length) {
-    return `<div class="language-empty paper-note">
-      ${mediaCard({ title: language.market + ' · 封面与视频作品', kind: 'video', src: '' })}
-      <div><h3>${escape(language.market)}</h3><p>该语言的原始作品与数据待补充。</p>
-        <ul class="field-tags">${caseFields.map(([, label]) => `<li>${escape(label)}</li>`).join('')}</ul>
-      </div>
+    return `<div class="paper-note">
+      <h3>${escape(language.market)}</h3><p>${escape(language.summary)}</p>
     </div>`;
   }
   return language.cases.map((entry) => `<article class="paper-note language-case">
@@ -189,7 +185,7 @@ function globalPage() {
       </div>
     </section>
     <section class="page-section">
-      ${sectionHeading('四语种作品档案', '韩语与日语区收录我参与制作的短剧营销封面。案例视频与单条运营数据待补充。')}
+      ${sectionHeading('四语种作品档案', '按语言查看频道运营经历和短剧营销封面。')}
       <div class="language-tabs" role="tablist" aria-label="作品语言">
         ${languages.map((language) => `<button id="language-${language.code}" type="button" role="tab" aria-selected="${language === activeLanguage}" aria-controls="language-panel" tabindex="${language === activeLanguage ? 0 : -1}" data-language="${language.code}">${escape(language.label)}</button>`).join('')}
       </div>
@@ -207,6 +203,8 @@ function globalPage() {
     </section>
     <section class="page-section facebook-section">
       ${sectionHeading(facebook.title, facebook.body)}
+      <ol class="duties-list" aria-label="Reels 工作流程">${facebook.workflow.map(([title, body]) =>
+        `<li><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>
       ${gallery(facebook.media)}
     </section>
   </div>`;
@@ -253,21 +251,25 @@ function projectPage(project) {
 
 function creativePage() {
   const { original, drama, island, learning } = creativeWorks;
+  const originalGallery = gallery(original.media, 'original-media');
   return `<div class="content-wrap">
     <section class="page-section" id="original-work">
-      <div class="original-feature">
+      <div class="original-feature${originalGallery ? ' has-media' : ''}">
         <div>
           <p class="story-genre">${escape(original.genre)}</p>
           ${sectionHeading(original.title)}
+          <h3>${escape(original.work)}</h3>
+          <p>${escape(original.summary)}</p>
         </div>
-        ${gallery(original.media, 'original-media')}
+        ${originalGallery}
       </div>
     </section>
     <section class="page-section">
       ${sectionHeading('AI 短剧视觉作品', drama.intro)}
       <ul class="field-tags drama-disciplines">${drama.discipline.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
       <div class="drama-grid">${drama.works.map((work) => `<article class="paper-note">
-        <h3>${escape(work.title)}</h3><p>${escape(work.roles.length ? work.roles.join('、') : '具体参与环节待补充')}</p>
+        <h3>${escape(work.title)}</h3>${work.summary ? `<p>${escape(work.summary)}</p>` : ''}
+        ${work.roles.length ? `<p>${escape(work.roles.join('、'))}</p>` : ''}
         ${gallery(work.media, 'small-gallery')}
       </article>`).join('')}</div>
     </section>
@@ -284,7 +286,7 @@ function creativePage() {
       ${sectionHeading(photography.title, photography.summary)}
       ${gallery(photography.media)}
     </section>
-    <section class="page-section">
+    <section class="page-section" id="dance">
       ${sectionHeading(dance.title, dance.summary)}
       ${gallery(dance.media)}
       <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
@@ -320,7 +322,7 @@ function findMe() {
           <h3>${escape(wechat.label)}</h3><p>${escape(wechat.name)} <span class="account-note">${escape(wechat.description)}</span></p>
           ${qrKey ? `<button class="qr-button" type="button" data-media="${qrKey}">
               <img src="${escape(qrUrl)}" alt="${escape(wechat.qr.title)}" loading="lazy"><span>放大二维码</span></button>`
-            : `<div class="qr-placeholder">${svg('qr')}<span>原始二维码待上传</span></div>`}
+            : ''}
         </article>
       </div>
       <div class="folio-footer-line"><span>${escape(site.title)} · ${escape(site.chineseTitle)}</span>
@@ -470,7 +472,8 @@ function openMedia(id) {
   if (item.kind === 'image') {
     body = `<img class="viewer-image ${item.qr ? 'viewer-qr' : ''}" src="${src}" alt="${escape(item.alt || item.title)}">`;
   } else if (item.kind === 'video') {
-    body = `<video controls playsinline preload="metadata" src="${src}"></video>`;
+    const poster = safeUrl(item.thumb);
+    body = `<video controls playsinline preload="metadata" src="${src}"${poster ? ` poster="${escape(poster)}"` : ''}></video>`;
   } else if (item.kind === 'youtube') {
     const embed = youtubeEmbed(item.src);
     body = embed ? `<iframe class="viewer-video" title="${title}" src="${embed}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : '';

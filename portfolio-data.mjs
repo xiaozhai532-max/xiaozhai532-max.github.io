@@ -8,6 +8,11 @@ const photo = (title, filename, caption = '', fit = '') => ({
 });
 
 const campusDance = photo('校园舞蹈', 'campus-dance', '', 'portrait');
+const danceRehearsal = {
+  ...media('舞社排练视频', 'video', '/assets/portfolio/dance-rehearsal.mp4', '校园舞社集体排练实录'),
+  thumb: '/assets/portfolio/dance-rehearsal.webp'
+};
+const koreanRuralCover = photo('韩语短剧封面', 'drama-ko-cover-3', '남편을 택한 임산부');
 
 export const site = {
   title: 'My Little Island',
@@ -51,7 +56,7 @@ export const profile = {
 export const experience = {
   campus: [
     { title: '舞社社长', body: '在舞社承担团队管理、成员组织和活动策划，参与舞蹈排练与演出，和社员一起完成活动与作品。',
-      media: [campusDance, media('演出与排练记录', 'video')] },
+      media: [campusDance, danceRehearsal] },
     { title: '竞赛团队负责人', body: '在大学期间多次担任项目队长，带领团队参与品牌策划、创新创业和文化传播项目。',
       link: { href: '/projects/', title: '查看竞赛与创新项目' } }
   ],
@@ -72,15 +77,15 @@ export const experience = {
       { title: '数据分析与优化', body: '跟踪内容播放表现，分析不同标题、封面与内容策略的效果，结合数据反馈进行复盘和优化。' }
     ],
     languages: [
-      { code: 'en', label: 'ENGLISH', market: '英语市场', cases: [] },
-      { code: 'es', label: 'ESPAÑOL', market: '西班牙语市场', cases: [] },
+      { code: 'en', label: 'ENGLISH', market: '英语市场', summary: '参与英语频道内容本地化、标题策划、封面设计与文案制作。', cases: [] },
+      { code: 'es', label: 'ESPAÑOL', market: '西班牙语市场', summary: '参与西语频道内容本地化，围绕剧情卖点制作本地化标题、封面和文案。', cases: [] },
       { code: 'ko', label: '한국어', market: '韩语市场', cases: [{
         title: '韩语短剧封面',
         visual: '用人物表情、人物关系和高光情节组织画面，根据题材区分色调和场景，并适配韩语标题。',
         media: [
           photo('家族群像', 'drama-ko-cover-1'),
           photo('豪门冲突', 'drama-ko-cover-2'),
-          photo('田园人像', 'drama-ko-cover-3')
+          koreanRuralCover
         ]
       }] },
       { code: 'ja', label: '日本語', market: '日语市场', cases: [{
@@ -110,6 +115,11 @@ export const experience = {
     facebook: {
       title: 'Facebook 项目',
       body: '参与项目从建立到推进的团队工作，协作完成内容规划，使用 AI 辅助制作图文与视频素材，并参与海外内容分发和引流。',
+      workflow: [
+        ['选题与脚本', '提炼短剧的高光情节，梳理每条 Reels 的剧情和对应语言文案。'],
+        ['制作与发布', '用 AI 辅助分镜和素材制作，检查人物一致性和画面，再搭配封面、文案与标签。'],
+        ['复盘与优化', '通过 Meta Business Suite 跟踪覆盖、点赞和评论，结合数据调整后续内容。']
+      ],
       media: [media('Facebook 项目图文与视觉素材', 'image'), media('Facebook 短视频与引流素材', 'video')]
     }
   }
@@ -184,17 +194,19 @@ export const projects = [
 export const creativeWorks = {
   original: {
     title: '歌曲剧本创作', genre: '原创作品',
+    work: '《天气先生》',
+    summary: '一部以天气变化串起青春情绪的歌曲剧本构思。阴天转晴写初遇，天气的变化也映照着相恋、异地与离别。',
     media: [media('歌曲剧本原稿', 'pdf'), media('创作手稿', 'image')]
   },
   drama: {
-    intro: '这些项目记录我参与的短剧视觉与营销工作，剧本归属各原作。每部作品的个人职责将随作品材料一并标注。',
+    intro: '这里收录我参与的短剧视觉与营销工作，剧本归属各原作。',
     discipline: ['封面设计', '视觉策划', 'Prompt 设计', '语言版本适配', '营销素材制作', '视频分镜'],
     works: [
-      { title: '《隐身侍卫》', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《再爱我一次》', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《雪落时逢你》', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《通知全球，那个男人出狱了》', roles: [], media: [media('视觉素材', 'image')] },
-      { title: '《田园福女》', roles: [], media: [media('视觉素材', 'image')] }
+      { title: '《隐身侍卫》', summary: '西语封面。以都市保安与隐身系统突出逆袭情节。', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《再爱我一次》', summary: '日语封面。用婚礼与樱花呼应跨越前世的爱情。', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《雪落时逢你》', summary: '日语封面。用雪夜重逢与校庆回忆串起相隔五年的两次相遇。', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《通知全球，那个男人出狱了》', summary: '西语封面。用雨夜都市与人物信息面板突出主角出狱后的身份反转。', roles: [], media: [media('视觉素材', 'image')] },
+      { title: '《田园福女》', summary: '韩语封面。以乡村群像和人物反应呈现故事冲突。', roles: [], media: [koreanRuralCover] }
     ]
   },
   learning: {
@@ -234,7 +246,7 @@ export const photography = {
 export const dance = {
   title: '舞蹈', english: 'Dancing', icon: 'dance',
   summary: '舞蹈是我表达情绪和创造内容的方式。',
-  media: [photo('舞台记录', 'dance-stage', '', 'portrait'), campusDance, media('舞蹈作品视频', 'video')]
+  media: [danceRehearsal, photo('舞台记录', 'dance-stage', '', 'portrait'), campusDance]
 };
 
 export const socialLinks = {
