@@ -96,7 +96,7 @@ function mediaCard(item, simple = false) {
   const hasMedia = Boolean(src);
   const icon = mediaIcons[item.kind] || 'document';
   const status = hasMedia ? mediaActions[item.kind] : '素材待补充';
-  const body = `<div class="media-visual ${thumb ? 'has-image' : ''}">${thumb
+  const body = `<div class="media-visual ${thumb ? 'has-image' : ''}"${item.fit ? ` data-fit="${escape(item.fit)}"` : ''}>${thumb
     ? `<img src="${escape(thumb)}" alt="${escape(item.alt || item.title)}" loading="lazy" decoding="async">`
     : svg(icon)}</div>
     <div class="media-caption"><strong>${escape(item.title)}</strong><small>${escape(status)}</small>
@@ -114,12 +114,13 @@ function mediaCard(item, simple = false) {
 const gallery = (items, classes = '') =>
   items.length ? `<div class="media-grid ${classes}">${items.map((item) => mediaCard(item)).join('')}</div>` : '';
 
-function interestBlock(item, selected = false) {
+function interestBlock(item, limit = item.media.length) {
   const isDance = item === dance || item.icon === 'dance';
   return `<article class="interest-entry">
     <div class="interest-heading">${svg(item.icon)}<div><h3>${escape(item.title)}</h3><span>${escape(item.english)}</span></div></div>
     <p>${escape(item.summary)}</p>
-    ${gallery(selected ? item.media.slice(-1) : item.media, 'small-gallery')}
+    ${gallery(item.media.slice(0, limit), 'small-gallery')}
+    ${item.link ? entryLink(item.link.href, item.link.title, 'text-link') : ''}
     ${isDance ? '<a class="text-link" href="#wechat">舞蹈账号入口' + svg('arrow') + '</a>' : ''}
   </article>`;
 }
@@ -127,13 +128,14 @@ function interestBlock(item, selected = false) {
 function aboutPage() {
   const facts = [
     ['昵称', profile.alias], ['学校', profile.school], ['专业', profile.major],
-    ['学历', profile.degree], ['GPA', profile.gpa], ['英语能力', profile.english]
+    ['学历', profile.degree], ['GPA', profile.gpa], ['英语能力', profile.english], ['实习安排', profile.availability]
   ];
   return `<div class="content-wrap">
     <section class="page-section about-intro">
       <article>
         ${sectionHeading('关于我')}
         <div class="prose introduction">${profile.introduction.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}</div>
+        ${gallery(profile.media)}
       </article>
       <aside class="paper-note profile-note" aria-label="基本资料">
         ${svg('leaf', 'note-leaf')}
@@ -153,7 +155,7 @@ function aboutPage() {
     </section>
     <section class="page-section">
       ${sectionHeading('在学习和工作之外')}
-      <div class="interest-grid">${[photography, dance, creativeWorks.storytelling].map((item) => interestBlock(item)).join('')}</div>
+      <div class="interest-grid">${[photography, dance, creativeWorks.storytelling].map((item) => interestBlock(item, 2)).join('')}</div>
     </section>
   </div>`;
 }
@@ -177,7 +179,8 @@ function languagePanel(language) {
 }
 
 function globalPage() {
-  const { employer, role, dates, metrics, duties, languages, facebook } = experience.internship;
+  const { employer, role, dates, metrics, duties, languages, visuals, research, facebook } = experience.internship;
+  const activeLanguage = languages.find((language) => language.cases.length) || languages[0];
   return `<div class="content-wrap">
     <section class="page-section">
       <div class="experience-heading"><div><h2>${escape(employer)}</h2><p>${escape(role)}</p></div><time>${escape(dates)}</time></div>
@@ -186,15 +189,21 @@ function globalPage() {
       </div>
     </section>
     <section class="page-section">
-      ${sectionHeading('四语种作品档案', '按语言查看封面、视频及运营复盘。')}
+      ${sectionHeading('四语种作品档案', '韩语与日语区收录我参与制作的短剧营销封面。案例视频与单条运营数据待补充。')}
       <div class="language-tabs" role="tablist" aria-label="作品语言">
-        ${languages.map((language, index) => `<button id="language-${language.code}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="language-panel" tabindex="${index === 0 ? 0 : -1}" data-language="${language.code}">${escape(language.label)}</button>`).join('')}
+        ${languages.map((language) => `<button id="language-${language.code}" type="button" role="tab" aria-selected="${language === activeLanguage}" aria-controls="language-panel" tabindex="${language === activeLanguage ? 0 : -1}" data-language="${language.code}">${escape(language.label)}</button>`).join('')}
       </div>
-      <div id="language-panel" class="language-panel" role="tabpanel" aria-labelledby="language-${languages[0].code}" tabindex="0">${languagePanel(languages[0])}</div>
+      <div id="language-panel" class="language-panel" role="tabpanel" aria-labelledby="language-${activeLanguage.code}" tabindex="0">${languagePanel(activeLanguage)}</div>
+    </section>
+    <section class="page-section">
+      ${sectionHeading(research.title, research.subject)}
+      <div class="paper-note language-case"><dl>${research.observations.map(([title, body]) =>
+        `<div><dt>${escape(title)}</dt><dd>${escape(body)}</dd></div>`).join('')}</dl></div>
     </section>
     <section class="page-section responsibility-section">
       ${sectionHeading('实习工作')}
       <ol class="duties-list">${duties.map(({ title, body }) => `<li><h3>${escape(title)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>
+      ${gallery(visuals)}
     </section>
     <section class="page-section facebook-section">
       ${sectionHeading(facebook.title, facebook.body)}
@@ -243,9 +252,9 @@ function projectPage(project) {
 }
 
 function creativePage() {
-  const { original, drama, island } = creativeWorks;
+  const { original, drama, island, learning } = creativeWorks;
   return `<div class="content-wrap">
-    <section class="page-section">
+    <section class="page-section" id="original-work">
       <div class="original-feature">
         <div>
           <p class="story-genre">${escape(original.genre)}</p>
@@ -272,8 +281,17 @@ function creativePage() {
       </div>
     </section>
     <section class="page-section">
-      ${sectionHeading('摄影与舞蹈精选')}
-      <div class="interest-grid selected-interests">${[photography, dance].map((item) => interestBlock(item, true)).join('')}</div>
+      ${sectionHeading(photography.title, photography.summary)}
+      ${gallery(photography.media)}
+    </section>
+    <section class="page-section">
+      ${sectionHeading(dance.title, dance.summary)}
+      ${gallery(dance.media)}
+      <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
+    </section>
+    <section class="page-section">
+      ${sectionHeading(learning.title, learning.summary)}
+      ${gallery(learning.media)}
     </section>
   </div>`;
 }

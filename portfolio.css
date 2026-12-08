@@ -310,6 +310,9 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 .media-visual svg { width: clamp(21px, 3.5vw, 42px); height: clamp(21px, 3.5vw, 42px); }
 .media-visual.has-image { border: 0; }
 .media-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media-visual[data-fit="portrait"] { aspect-ratio: 1; }
+.media-visual[data-fit="portrait"] img, .media-visual[data-fit="full"] img { object-fit: contain; }
+.gallery-link { margin-top: .65rem; }
 .media-caption { padding: .53rem .39rem .38rem; }
 .media-caption strong { display: block; font-size: .9rem; overflow-wrap: anywhere; }
 .media-caption small { color: var(--muted-text); font-size: .77rem; }
@@ -411,7 +414,6 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 .island-case { display: grid; grid-template-columns: minmax(80px, .4fr) 1fr; gap: 1rem; align-items: center; }
 .island-case-illustration { width: 88%; max-height: 190px; color: #788860; }
 .island-case h2 { margin: 0 0 .4rem; font-size: clamp(1.55rem, 3vw, 2.55rem); font-style: italic; }
-.selected-interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .find-me {
   max-width: 1600px; margin-inline: auto;

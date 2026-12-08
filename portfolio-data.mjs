@@ -3,6 +3,11 @@
  * clearly marked placeholders. Media kinds: image, video, youtube, pdf, link.
  */
 const media = (title, kind, src = '', caption = '') => ({ title, kind, src, caption });
+const photo = (title, filename, caption = '', fit = '') => ({
+  ...media(title, 'image', `/assets/portfolio/${filename}.webp`, caption), fit
+});
+
+const campusDance = photo('校园舞蹈', 'campus-dance', '', 'portrait');
 
 export const site = {
   title: 'My Little Island',
@@ -29,18 +34,24 @@ export const profile = {
   degree: '本科',
   gpa: '3.62 / 4.0',
   english: 'CET-4',
+  availability: '可连续实习六个月',
   introduction: [
     '你好呀，我是小宅。',
     '我是一名喜欢探索、表达和创造的大学生。',
     '我对内容创作、品牌策划、海外社交媒体运营和 AI 创意应用有着浓厚的兴趣。我喜欢把脑海中的想法转化为真实的作品，也享受从零开始构建一个项目的过程。',
-    '在学习和工作之外，我喜欢摄影、跳舞、构思故事和创作剧本。这个小岛也是我将想象力转化为现实的一次尝试。'
+    '在学习和工作之外，我喜欢摄影、舞蹈、构思故事和写剧本，也在尝试视频剪辑、吉他、网球和乒乓球。这个小岛也是我将想象力转化为现实的一次尝试。'
+  ],
+  media: [
+    photo('生活与兴趣', 'guitar-portrait', '吉他与日常', 'portrait'),
+    photo('网球', 'tennis', '', 'portrait'),
+    photo('乒乓球', 'table-tennis', '', 'portrait')
   ]
 };
 
 export const experience = {
   campus: [
     { title: '舞社社长', body: '在舞社承担团队管理、成员组织和活动策划，参与舞蹈排练与演出，和社员一起完成活动与作品。',
-      media: [media('舞社活动照片', 'image'), media('演出与排练记录', 'video')] },
+      media: [campusDance, media('演出与排练记录', 'video')] },
     { title: '竞赛团队负责人', body: '在大学期间多次担任项目队长，带领团队参与品牌策划、创新创业和文化传播项目。',
       link: { href: '/projects/', title: '查看竞赛与创新项目' } }
   ],
@@ -50,7 +61,7 @@ export const experience = {
     dates: '2026年9月—2026年12月',
     metrics: [
       { value: '4 种', label: '参与运营的语言市场', detail: '英语、西班牙语、韩语、日语' },
-      { value: '4.8 万', label: '单条内容最高播放量', detail: '实习期间的代表数据' },
+      { value: '4.8 万', label: '单条内容最高播放量', detail: '个人实习记录，后台截图待补充' },
       { value: 'YouTube · Facebook', label: '参与运营的平台', detail: '内容生产、分发与优化' }
     ],
     duties: [
@@ -63,13 +74,39 @@ export const experience = {
     languages: [
       { code: 'en', label: 'ENGLISH', market: '英语市场', cases: [] },
       { code: 'es', label: 'ESPAÑOL', market: '西班牙语市场', cases: [] },
-      { code: 'ko', label: '한국어', market: '韩语市场', cases: [] },
-      { code: 'ja', label: '日本語', market: '日语市场', cases: [] }
+      { code: 'ko', label: '한국어', market: '韩语市场', cases: [{
+        title: '韩语短剧封面',
+        visual: '用人物表情、人物关系和高光情节组织画面，根据题材区分色调和场景，并适配韩语标题。',
+        media: [
+          photo('家族群像', 'drama-ko-cover-1'),
+          photo('豪门冲突', 'drama-ko-cover-2'),
+          photo('田园人像', 'drama-ko-cover-3')
+        ]
+      }] },
+      { code: 'ja', label: '日本語', market: '日语市场', cases: [{
+        title: '日语短剧封面',
+        visual: '围绕豪门爱情和鉴宝逆袭两个题材，分别用双人关系和珠宝道具突出剧情卖点，配合日语标题传达情绪。',
+        media: [
+          photo('豪门爱情', 'drama-ja-romance'),
+          photo('鉴宝逆袭', 'drama-ja-treasures')
+        ]
+      }] }
     ],
     caseFields: [
       ['title', '视频标题'], ['hook', '剧情卖点'], ['audience', '目标受众'],
       ['visual', '视觉设计策略'], ['optimization', '内容优化思路'], ['results', '实际运营数据']
     ],
+    visuals: [photo('竖版短剧营销视觉', 'drama-vertical', '参与制作的营销素材', 'portrait')],
+    research: {
+      title: '竞品研究与视觉策略',
+      subject: 'Pretty Trouble Drama',
+      observations: [
+        ['题材与画幅', '聚焦欧美市场的女频短剧，以豪门逆袭、女主复仇、真假千金等题材为例，观察 16:9 横版缩略图如何呈现情节。'],
+        ['人物构图', '将核心女主放在画面中心，配角通过表情、动作和站位交代冲突，背景用来交代场景和强化主体。'],
+        ['光影与配色', '观察轮廓光、侧光和金色光斑的用法。豪门题材常用藏蓝、香槟金和米白，复仇题材强调明暗反差，甜宠题材偏向柔光与粉绿。'],
+        ['应用思路', '把观察整理为剧情提炼、构图、配色和 AI 提示词的设计参考，再通过实际播放表现检验效果。']
+      ]
+    },
     facebook: {
       title: 'Facebook 项目',
       body: '参与项目从建立到推进的团队工作，协作完成内容规划，使用 AI 辅助制作图文与视频素材，并参与海外内容分发和引流。',
@@ -94,13 +131,18 @@ export const projects = [
       ['复盘与思考', '这个方案的复盘重点是经典识别资产的取舍，以及产品分层、门店和传播构想能否共同支撑新的品牌定位。']
     ],
     media: [
-      media('品牌策划书', 'pdf'), media('IP 形象与包装设计', 'image'),
+      photo('成人护肤礼盒', 'yumijing-adult-gift-set', '竞赛概念设计', 'full'),
+      photo('经典鲜奶护肤礼盒', 'yumijing-milk-gift-set', '竞赛概念设计', 'full'),
+      photo('IP 周边设计', 'yumijing-character-merch', '竞赛概念设计', 'full'),
+      photo('天津文化故事卡', 'yumijing-tianjin-story-cards', '竞赛概念设计', 'full'),
+      photo('化妆包系列', 'yumijing-cosmetic-bags', '竞赛概念设计', 'full'),
+      media('品牌策划书', 'pdf'),
       media('市场分析与品牌定位', 'image'), media('整合营销传播策略', 'pdf'), media('获奖证明', 'image')
     ]
   },
   {
     id: 'sanchuang', title: '全国大学生电子商务三创赛', topic: '天津捞面非遗文化传播',
-    dates: '2026年1月—2026年5月', role: '项目队长', result: '进入省赛', accent: 'moss',
+    dates: '2026年1月—2026年5月', role: '项目队长', result: '进入天津市省级选拔赛', accent: 'moss',
     summary: '将天津捞面的非遗故事串联为短视频、H5 互动及线上线下推广方案。',
     sections: [
       ['项目背景', '以天津捞面为主题，整理本地非遗文化素材，探索用年轻人熟悉的内容形式开展文化传播。'],
@@ -109,18 +151,19 @@ export const projects = [
       ['创意策略', '使用短视频脚本讲述文化内容，并构思 H5 互动页面、KOL 种草与线上线下推广，串联了解、参与和分享环节。'],
       ['执行过程', '从市场调研和素材整理出发，推进品牌传播方案、视频脚本、H5 页面策划及推广组合，参与数据复盘。'],
       ['我的职责', '作为项目队长统筹团队进度与任务，组织调研和方案讨论，协同完成内容、页面及推广方向的整合。'],
-      ['项目成果', '项目进入省赛，形成围绕天津捞面的文化传播策划。'],
+      ['项目成果', '项目进入天津市省级选拔赛，形成围绕天津捞面的文化传播策划。'],
       ['复盘与思考', '复盘保留两个关注点。文化信息是否准确易懂，以及短视频、H5 与线下体验能否顺畅衔接。']
     ],
     media: [
+      photo('天津市省级选拔赛参赛证书', 'sanchuang-participation', '参赛记录 · 个人信息已遮挡', 'portrait'),
       media('项目策划书', 'pdf'), media('调研照片', 'image'), media('H5 互动页面', 'link'),
-      media('短视频脚本与传播策略', 'pdf'), media('比赛证明', 'image')
+      media('短视频脚本与传播策略', 'pdf')
     ]
   },
   {
-    id: 'red-culture', title: '大学生创新创业项目', topic: '天津红色文化与沉浸式研学体验',
-    dates: '2026年9月—2026年11月', role: '项目负责人、队长', result: '2 套互动体验方案 · 团队约 3 万字材料', accent: 'blue',
-    summary: '将天津红色文化调研转化为研学路线、任务型游戏和互动体验流程。',
+    id: 'red-culture', title: '中国国际大学生创新大赛', topic: '赋能红色线路——“重走方舟路”沉浸式体验产品创新实践',
+    dates: '2026年9月—2026年11月', role: '项目负责人、队长', result: '校赛三等奖 · 青年红色筑梦之旅赛道', accent: 'blue',
+    summary: '以“重走方舟路”为主题，将天津红色文化调研转化为研学路线、任务型游戏和互动体验流程。',
     sections: [
       ['项目背景', '围绕天津红色文化开展资料调研，探索文化学习与沉浸式研学体验的结合。'],
       ['核心问题', '如何将历史文化内容转化为可参与的任务和路线，让研学过程具有清晰的学习线索？'],
@@ -128,10 +171,11 @@ export const projects = [
       ['创意策略', '将研学路线与任务型沉浸式互动游戏结合，通过路线、任务和体验流程把主题内容串联起来。'],
       ['执行过程', '按资料调研、路线设计、互动游戏与流程策划推进，整理项目申报及相关材料。'],
       ['我的职责', '担任项目负责人和队长，统筹团队任务分配及方案进度，组织申报和材料整合。'],
-      ['项目成果', '输出 2 套完整互动体验方案，团队完成约 3 万字项目相关材料。'],
+      ['项目成果', '获校赛青年红色筑梦之旅赛道三等奖。团队输出 2 套互动体验方案，完成约 3 万字项目相关材料。'],
       ['复盘与思考', '复盘可围绕场景任务的可执行性、研学路线的节奏，以及文化内容如何在每个环节被清晰理解展开。']
     ],
     media: [
+      photo('校赛获奖名单 · 项目摘录', 'red-culture-award-excerpt', '青年红色筑梦之旅赛道三等奖 · 个人信息已遮挡', 'full'),
       media('互动体验方案', 'pdf'), media('研学路线与任务设计', 'image'), media('项目申报材料', 'pdf')
     ]
   }
@@ -153,6 +197,11 @@ export const creativeWorks = {
       { title: '《田园福女》', roles: [], media: [media('视觉素材', 'image')] }
     ]
   },
+  learning: {
+    title: '剪辑学习',
+    summary: '用剪辑练习记录对镜头、节奏和情绪表达的探索。',
+    media: [photo('视频剪辑学习记录', 'video-editing-study', '教程学习随拍', 'portrait')]
+  },
   island: {
     title: 'My Little Island',
     summary: '我把个人经历、职业能力、项目和创作映射到一座浮岛的四个空间，用 AI 辅助将构想变成可以探索的作品集。',
@@ -165,20 +214,27 @@ export const creativeWorks = {
   storytelling: {
     title: '故事创作', english: 'Storytelling', icon: 'book',
     summary: '喜欢自己构思故事、设计人物关系和情节，也尝试写剧本、创作恋爱短剧。',
-    media: [media('原创故事与创作手稿', 'pdf')]
+    media: [],
+    link: { href: '/creative/#original-work', title: '查看歌曲剧本创作' }
   }
 };
 
 export const photography = {
   title: '摄影', english: 'Photography', icon: 'camera',
-  summary: '喜欢记录生活中的光影、风景和值得珍藏的瞬间。',
-  media: [media('个人摄影相册', 'image'), media('摄影精选', 'image')]
+  summary: '从街头与复古人像到草甸和田园，用照片收藏日常的光和颜色。',
+  media: [
+    photo('街头日常', 'photo-street-light', '', 'full'),
+    photo('花束与光影', 'photo-flowers', '', 'full'),
+    photo('复古甜美', 'photo-vintage', '', 'full'),
+    photo('草甸与清新色彩', 'photo-meadow', '', 'full'),
+    photo('田园摄影', 'photo-countryside', '', 'full')
+  ]
 };
 
 export const dance = {
   title: '舞蹈', english: 'Dancing', icon: 'dance',
   summary: '舞蹈是我表达情绪和创造内容的方式。',
-  media: [media('舞蹈与演出照片', 'image'), media('舞蹈作品视频', 'video')]
+  media: [photo('舞台记录', 'dance-stage', '', 'portrait'), campusDance, media('舞蹈作品视频', 'video')]
 };
 
 export const socialLinks = {
