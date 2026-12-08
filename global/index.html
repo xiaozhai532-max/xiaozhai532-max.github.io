@@ -19,7 +19,7 @@
 document.documentElement.dataset.view = /^\/(?:index\.html)?$/.test(location.pathname) ? 'island' : 'portfolio';
 </script>
 <link rel="stylesheet" href="/island.css">
-<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/portfolio.css?v=20261208-2">
 </head>
 <body>
 <div id="island-home">
@@ -38,6 +38,7 @@ document.documentElement.dataset.view = /^\/(?:index\.html)?$/.test(location.pat
   <h1>My Little <em>Island</em></h1>
   <p class="island-chinese">小宅的秘密花园</p>
   <span class="island-subtitle">A little world that belongs to me.</span>
+  <a class="island-video-link" href="/creative/?v=20261208-2#dance">观看舞社排练视频 <span aria-hidden="true">↗</span></a>
 </header>
 <nav id="island-index" class="island-index" aria-label="岛上四个空间"></nav>
 <div id="island-tooltip" class="island-tooltip" aria-hidden="true" hidden></div>
@@ -83,6 +84,6 @@ document.documentElement.dataset.view = /^\/(?:index\.html)?$/.test(location.pat
 <div id="portfolio-view" hidden></div>
 <div id="room-curtain" aria-hidden="true"></div>
 <dialog id="media-viewer" class="media-viewer"></dialog>
-<script type="module" src="/portfolio.mjs"></script>
+<script type="module" src="/portfolio.mjs?v=20261208-2"></script>
 </body>
 </html>

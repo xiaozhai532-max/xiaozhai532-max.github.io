@@ -27,6 +27,20 @@
   font: italic clamp(14px, 1.65vw, 24px)/1.2 var(--serif);
   opacity: .93;
 }
+#island-home .island-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  margin-left: 4px;
+  color: var(--ink);
+  text-decoration-color: #fff1d57a;
+  text-underline-offset: .22em;
+  font-size: .86rem;
+  font-weight: 650;
+  pointer-events: auto;
+}
+#island-home .island-video-link:hover { text-decoration-color: currentColor; }
 .island-index {
   position: fixed;
   z-index: 1;
@@ -230,6 +244,7 @@ html[data-view="portfolio"] #island-home { display: none; }
 }
 .room-hero h1 svg { width: clamp(22px, 4vw, 58px); height: clamp(22px, 4vw, 58px); color: #66774b; flex: none; }
 .room-hero .hero-intro { color: #334a3b; font-size: clamp(1rem, 1.38vw, 1.2rem); max-width: 42ch; }
+.room-hero .hero-video-link { margin-top: .35rem; min-height: 44px; }
 .room-hem { position: absolute; bottom: -1px; width: 100%; height: 44px; color: var(--room-tone); }
 .room-hero .crumb { color: var(--muted-text); margin-bottom: .7rem; font-size: .84rem; font-weight: 650; }
 .project-topic { font-weight: 690; margin-bottom: .4rem !important; }
@@ -243,7 +258,7 @@ html[data-view="portfolio"] #island-home { display: none; }
 .page-section { padding-block: clamp(2rem, 6vw, 4.55rem); border-bottom: 1px solid var(--folio-rule); }
 .page-section:first-child { padding-top: clamp(1.55rem, 4vw, 3.35rem); }
 .page-section:last-child { border-bottom: 0; }
-#campus, #dance, #original-work { scroll-margin-top: 5.5rem; }
+#campus, #original-work { scroll-margin-top: 5.5rem; }
 .section-heading { margin-bottom: clamp(1rem, 2.2vw, 1.55rem); }
 #portfolio-view .section-heading h2 {
   display: flex; align-items: center; gap: .65em;
@@ -568,5 +583,6 @@ button.media-card:hover, a.media-card:hover { border-color: var(--moss); }
 .text-archive article .project-meta { color: #68795b; font-size: .82rem; }
 .text-archive ul { padding-left: 1.2rem; color: var(--muted-text); }
 .text-archive li { padding: .18rem 0; }
+.dance-notes { margin-top: 1rem; }
 .drama-text-list article { padding-block: 1rem; }
 .drama-text-list article h3 { font-family: var(--folio-serif); font-size: 1.25rem; }

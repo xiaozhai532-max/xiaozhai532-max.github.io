@@ -1,5 +1,5 @@
-import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, socialLinks } from './portfolio-data.mjs';
-import { supplemental } from './supplemental-content.mjs';
+import { site, rooms, profile, experience, projects, creativeWorks, photography, dance, socialLinks } from './portfolio-data.mjs?v=20261208-2';
+import { supplemental } from './supplemental-content.mjs?v=20261208-2';
 
 const view = document.querySelector('#portfolio-view');
 const islandHome = document.querySelector('#island-home');
@@ -65,6 +65,7 @@ function roomHero(room, project) {
         <h1 id="page-heading" tabindex="-1">${svg(room.icon)}<span>${escape(title)}</span></h1>
         ${project ? `<p class="project-topic">${escape(project.topic)}</p>` : ''}
         <p class="hero-intro">${escape(intro)}</p>
+        ${room.id === 'creative' ? `<a class="text-link hero-video-link" href="#dance">${svg('film')}观看舞社排练视频</a>` : ''}
         ${project ? `<dl class="project-hero-facts"><div><dt>时间</dt><dd>${escape(project.dates)}</dd></div><div><dt>身份</dt><dd>${escape(project.role)}</dd></div><div><dt>成果</dt><dd>${escape(project.result)}</dd></div></dl>` : ''}
       </div>
     </div>
@@ -261,6 +262,12 @@ function creativePage() {
   const extra = supplemental.shortDrama;
   const story = supplemental.weatherStory;
   return `<div class="content-wrap">
+    <section class="page-section" id="dance">
+      ${sectionHeading(dance.title, dance.summary)}
+      ${gallery(dance.media)}
+      <div class="text-archive dance-notes"><article><h3>${escape(supplemental.danceRecord.title)}</h3><p>${escape(supplemental.danceRecord.summary)}</p></article></div>
+      <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
+    </section>
     <section class="page-section" id="original-work">
       <div class="original-feature${originalGallery ? ' has-media' : ''}">
         <div>
@@ -301,12 +308,6 @@ function creativePage() {
     <section class="page-section">
       ${sectionHeading(photography.title, photography.summary)}
       ${gallery(photography.media)}
-    </section>
-    <section class="page-section" id="dance">
-      ${sectionHeading(dance.title, dance.summary)}
-      <div class="text-archive"><article><h3>${escape(supplemental.danceRecord.title)}</h3><p>${escape(supplemental.danceRecord.summary)}</p></article></div>
-      ${gallery(dance.media)}
-      <a class="text-link gallery-link" href="#wechat">舞蹈账号入口${svg('arrow')}</a>
     </section>
     <section class="page-section">
       ${sectionHeading(learning.title, learning.summary)}
